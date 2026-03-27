@@ -1,0 +1,56 @@
+{
+  "skill_name": "k8-planning",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a Kubernetes deployment plan for an e-commerce application with: a React frontend, a Node.js REST API backend, and a MongoDB database. The frontend needs to be publicly accessible, the API handles about 1000 requests per minute, and MongoDB needs persistent storage of 20Gi.",
+      "expected_output": "A complete K8s deployment plan covering all 10 sections with appropriate resource types: Deployment for frontend and API, StatefulSet for MongoDB, LoadBalancer for frontend, ClusterIP for API and MongoDB, with NetworkPolicies, RBAC, and HPA.",
+      "expectations": [
+        "The plan includes an Architecture Overview section with an ASCII diagram",
+        "Frontend is configured as a Deployment with a LoadBalancer service",
+        "Backend API is configured as a Deployment with a ClusterIP service",
+        "MongoDB is configured as a StatefulSet with persistent volume claims of 20Gi",
+        "Resource requests and limits are specified for all three components",
+        "NetworkPolicies include a default-deny rule",
+        "RBAC section defines at least one ServiceAccount per workload",
+        "HPA is configured for the backend API to handle the 1000 req/min load",
+        "Secrets section addresses MongoDB credentials with a rotation policy",
+        "Health check probes are defined for all components"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Plan a Kubernetes deployment on AWS EKS for an ML inference pipeline with: a FastAPI prediction service requiring NVIDIA GPU, a Redis cache for model predictions, a RabbitMQ task queue for batch inference requests, and a model registry service. The prediction service needs to scale based on GPU utilization.",
+      "expected_output": "A K8s deployment plan tailored for AWS EKS with GPU node pools, StatefulSets for Redis and RabbitMQ, GPU resource requests (nvidia.com/gpu), EKS-specific annotations, and custom metrics HPA for GPU-based scaling.",
+      "expectations": [
+        "The plan includes GPU resource requests (nvidia.com/gpu) for the prediction service",
+        "Redis is configured as a StatefulSet with persistent storage",
+        "RabbitMQ is configured as a StatefulSet with persistent storage",
+        "The prediction service has an HPA with custom GPU utilization metrics",
+        "AWS EKS-specific considerations are mentioned (node groups, ALB, EBS CSI)",
+        "Resource limits for the prediction service include both CPU and GPU specifications",
+        "NetworkPolicies restrict traffic flow between services",
+        "The plan addresses model artifact storage and loading strategy",
+        "ConfigMaps include model configuration parameters",
+        "Inter-service communication section covers the async flow through RabbitMQ"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Design a Kubernetes deployment plan for a multi-tenant SaaS platform with: an authentication service (OAuth2/JWT), a tenant management API, a shared PostgreSQL database with row-level security, isolated background worker pods per tenant, and a webhook delivery service. Security and tenant isolation are the top priorities.",
+      "expected_output": "A security-focused K8s plan with strong namespace isolation, restrictive Pod Security Standards, per-tenant NetworkPolicies, comprehensive RBAC with tenant-scoped roles, and detailed secret management including JWT signing keys and per-tenant credentials.",
+      "expectations": [
+        "The plan uses separate namespaces to isolate tenant workloads",
+        "Pod Security Standards are set to restricted for tenant worker namespaces",
+        "RBAC includes per-tenant ServiceAccounts with scoped permissions",
+        "NetworkPolicies enforce tenant isolation at the network level",
+        "Secrets section addresses JWT signing keys and per-tenant database credentials",
+        "PostgreSQL is configured as a StatefulSet with row-level security mentioned",
+        "The authentication service has appropriate health checks and HPA configuration",
+        "Background workers are isolated with resource limits to prevent noisy-neighbor issues",
+        "Secret rotation is defined for JWT signing keys and database credentials",
+        "The plan includes audit logging recommendations for security compliance"
+      ]
+    }
+  ]
+}
